@@ -992,8 +992,7 @@
         id: 9, chapter: 2,
         question: "من المتطلبات الرئيسية لتطبيق إدارة الجودة الشاملة كل ما يلي ما عدا:",
         options: ["الترويج وتسويق البرنامج", "علاقات العمل", "تشكيل فرق العمل", "التعليم والتدريب"],
-        answer: 0,
-        inferred: true
+        answer: 1
       },
       {
         id: 10, chapter: 2,
@@ -1011,8 +1010,7 @@
         id: 12, chapter: 2,
         question: "من المتطلبات الرئيسية لتحقيق التغيير التركيز على:",
         options: ["نظم المعلومات", "التشجيع والتحفيز", "إعادة المفاهيم الأساسية للمنظمة", "الاستعانة بالاستشاريين"],
-        answer: 2,
-        inferred: true
+        answer: 0
       },
       {
         id: 13, chapter: 2,
@@ -1024,8 +1022,7 @@
         id: 14, chapter: 2,
         question: "من فوائد تمكين العاملين بالنسبة للفرد زيادة سرعة وكفاءة عملية اتخاذ القرارات.",
         options: ["الإجابة صحيحة", "الإجابة خاطئة"],
-        answer: 0,
-        inferred: true
+        answer: 1
       },
       {
         id: 15, chapter: 2,
@@ -1199,8 +1196,7 @@
         id: 42, chapter: 5,
         question: "يحدد ......... علاقات العمل بين الإدارات العاملة.",
         options: ["علاقات التعاون", "الهيكل الأفقي", "الهيكل الرأسي", "التعيين"],
-        answer: 1,
-        inferred: true
+        answer: 2
       },
       {
         id: 43, chapter: 5,
@@ -1349,7 +1345,7 @@
         question: "عندما يطابق المدير التصرفات التي تصدر من العاملين مع اللوائح المنظمة للعمل فإنه يمارس:",
         options: ["الرقابة التصحيحية", "التنظيم الرسمي", "رقابة المعايير", "رقابة النتائج"],
         answer: 2,
-        inferred: true
+        note: "أقرب اختيار متاح، والتسمية الدقيقة في الكتاب: الرقابة على أساس القواعد والإجراءات."
       },
       {
         id: 67, chapter: 7,
@@ -1412,14 +1408,16 @@
         question: "من الآثار الإيجابية للمنهج الكلاسيكي التركيز على:",
         options: ["التنظيم غير الرسمي", "نشاط الإدارة الرئيسية", "المنظمة كنظام آلي", "إجابة أخرى"],
         answer: 1,
-        inferred: true
+        inferred: true,
+        note: "إجابة مرجحة"
       },
       {
         id: 77, chapter: 8,
         question: "من الآثار الإيجابية للمنهج ......... ظهور التنظيمات غير الرسمية، إثراء الوظيفة، والتناوب الوظيفي.",
         options: ["الكمي", "الكلاسيكي", "السلوكي", "إجابة أخرى"],
         answer: 2,
-        inferred: true
+        inferred: true,
+        note: "إجابة مرجحة"
       },
       {
         id: 78, chapter: 8,
@@ -1652,7 +1650,7 @@
       const isCorrect = isAnswered && selected === q.answer;
 
       const inferredBadge = q.inferred
-        ? `<span class="badge badge-inferred">(إجابة مستنتجة - غير مذكورة بالنص)</span>`
+        ? `<span class="badge badge-inferred">(إجابة مرجحة)</span>`
         : "";
 
       const optionsHTML = q.options.map((opt, optIdx) => {
@@ -1676,25 +1674,27 @@
         feedbackText = isCorrect
           ? "إجابة صحيحة! أحسنت."
           : `إجابة خاطئة. الإجابة الصحيحة هي: ${LETTERS[q.answer]}- ${q.options[q.answer]}`;
+        if (q.note) {
+          feedbackText += ` (${q.note})`;
+        }
       }
 
       const navHTML = isSingle ? `
         <div class="nav-row">
-          <button type="button" class="btn" id="btnPrev" ${idxInFiltered === 0 ? "disabled" : ""}>السؤال السابق →</button>
-          <span class="nav-hint">يمكنك استخدام أسهم لوحة المفاتيح للتنقل</span>
+          <button type="button" class="btn" id="btnPrevQ" ${idxInFiltered === 0 ? "disabled" : ""}>السؤال السابق</button>
+          <span class="nav-hint">استخدم الأسهم (يسار/يمين) للتنقل</span>
           ${idxInFiltered === filteredQuestions.length - 1
-            ? `<button type="button" class="btn btn-accent" id="btnFinishLast">عرض النتيجة النهائية</button>`
-            : `<button type="button" class="btn btn-primary" id="btnNext">← السؤال التالي</button>`
-          }
+            ? `<button type="button" class="btn btn-accent" id="btnFinishQ">إنهاء وعرض النتيجة</button>`
+            : `<button type="button" class="btn btn-primary" id="btnNextQ">السؤال التالي</button>`}
         </div>
       ` : "";
 
       return `
-        <article class="q-card" id="qcard-${q.id}">
+        <article class="q-card" id="question-card-${q.id}">
           <div class="q-meta">
             <div class="q-badges">
-              <span class="badge badge-num">س ${q.id}</span>
-              <span class="badge badge-chapter">${CHAPTER_NAMES[q.chapter]}</span>
+              <span class="badge badge-num">سؤال ${q.id}</span>
+              <span class="badge badge-chapter">${CHAPTER_NAMES[q.chapter] || ""}</span>
               ${inferredBadge}
             </div>
             <span class="q-counter">${idxInFiltered + 1} من ${filteredQuestions.length}</span>
@@ -1709,88 +1709,54 @@
       `;
     }
 
+    function bindOptionButtons(container) {
+      container.querySelectorAll(".option-btn:not(:disabled)").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = parseInt(btn.getAttribute("data-qid"), 10);
+          const optIdx = parseInt(btn.getAttribute("data-opt"), 10);
+          handleOptionClick(qid, optIdx);
+        });
+      });
+    }
+
+    function handleOptionClick(qid, optIdx) {
+      if (userAnswers[qid] !== undefined) return;
+      userAnswers[qid] = optIdx;
+      saveState(true);
+      render();
+    }
+
+    function goToQuestion(index) {
+      if (index < 0 || index >= filteredQuestions.length) return;
+      currentIndex = index;
+      showingResults = false;
+      saveState(false);
+      render();
+      if (viewMode === "all") {
+        const target = document.getElementById("question-card-" + filteredQuestions[index].id);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
     function renderJumpGrid() {
       jumpGridEl.innerHTML = filteredQuestions.map((q, idx) => {
         let cls = "jump-btn";
-        if (viewMode === "single" && idx === currentIndex) cls += " current";
-        if (userAnswers[q.id] !== undefined) {
-          cls += userAnswers[q.id] === q.answer ? " answered-correct" : " answered-wrong";
+        if (idx === currentIndex && !showingResults && viewMode === "single") {
+          cls += " current";
         }
-        return `<button type="button" class="${cls}" data-jump="${idx}" title="سؤال ${q.id}">${q.id}</button>`;
+        const ans = userAnswers[q.id];
+        if (ans !== undefined) {
+          cls += ans === q.answer ? " answered-correct" : " answered-wrong";
+        }
+        return `<button type="button" class="${cls}" data-idx="${idx}" title="سؤال ${q.id}">${q.id}</button>`;
       }).join("");
 
       jumpGridEl.querySelectorAll(".jump-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          const targetIdx = parseInt(btn.dataset.jump, 10);
-          showingResults = false;
-          if (viewMode === "single") {
-            currentIndex = targetIdx;
-            saveState(false);
-            render();
-            singleViewEl.scrollIntoView({ behavior: "smooth", block: "start" });
-          } else {
-            const qId = filteredQuestions[targetIdx].id;
-            const el = document.getElementById("qcard-" + qId);
-            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-          }
+          const idx = parseInt(btn.getAttribute("data-idx"), 10);
+          goToQuestion(idx);
         });
       });
-    }
-
-    function attachOptionHandlers(container) {
-      container.querySelectorAll(".option-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const qid = parseInt(btn.dataset.qid, 10);
-          const optIdx = parseInt(btn.dataset.opt, 10);
-          if (userAnswers[qid] !== undefined) return;
-          userAnswers[qid] = optIdx;
-          saveState(true);
-          updateStats();
-          renderJumpGrid();
-
-          if (viewMode === "single") {
-            renderSingle();
-          } else {
-            const qIdx = filteredQuestions.findIndex(item => item.id === qid);
-            const card = document.getElementById("qcard-" + qid);
-            if (card && qIdx !== -1) {
-              card.outerHTML = createQuestionCardHTML(filteredQuestions[qIdx], qIdx, false);
-              const newCard = document.getElementById("qcard-" + qid);
-              if (newCard) attachOptionHandlers(newCard);
-            }
-          }
-        });
-      });
-    }
-
-    function renderSingle() {
-      if (filteredQuestions.length === 0) {
-        singleViewEl.innerHTML = `<div class="q-card" style="text-align:center;">لا توجد أسئلة مطابقة لهذا الاختيار.</div>`;
-        return;
-      }
-      if (currentIndex >= filteredQuestions.length) currentIndex = 0;
-      const q = filteredQuestions[currentIndex];
-      singleViewEl.innerHTML = createQuestionCardHTML(q, currentIndex, true);
-      attachOptionHandlers(singleViewEl);
-
-      const btnPrev = document.getElementById("btnPrev");
-      const btnNext = document.getElementById("btnNext");
-      const btnFinishLast = document.getElementById("btnFinishLast");
-
-      if (btnPrev) btnPrev.addEventListener("click", () => goToQuestion(currentIndex - 1));
-      if (btnNext) btnNext.addEventListener("click", () => goToQuestion(currentIndex + 1));
-      if (btnFinishLast) btnFinishLast.addEventListener("click", showResults);
-    }
-
-    function renderAll() {
-      if (filteredQuestions.length === 0) {
-        allViewEl.innerHTML = `<div class="q-card" style="text-align:center;">لا توجد أسئلة مطابقة لهذا الاختيار.</div>`;
-        return;
-      }
-      allViewEl.innerHTML = filteredQuestions
-        .map((q, idx) => createQuestionCardHTML(q, idx, false))
-        .join("");
-      attachOptionHandlers(allViewEl);
     }
 
     function render() {
@@ -1801,37 +1767,61 @@
         singleViewEl.classList.add("hidden");
         allViewEl.classList.add("hidden");
         resultsViewEl.classList.add("show");
-        jumpPanelEl.classList.remove("hidden");
+        jumpPanelEl.classList.add("hidden");
         return;
       }
 
       resultsViewEl.classList.remove("show");
       jumpPanelEl.classList.remove("hidden");
 
+      if (filteredQuestions.length === 0) {
+        singleViewEl.innerHTML = `<div class="q-card"><p style="text-align:center;">لا توجد أسئلة مطابقة للتصفية الحالية.</p></div>`;
+        singleViewEl.classList.remove("hidden");
+        allViewEl.classList.add("hidden");
+        return;
+      }
+
+      if (currentIndex >= filteredQuestions.length) {
+        currentIndex = filteredQuestions.length - 1;
+      }
+
       if (viewMode === "single") {
         singleViewEl.classList.remove("hidden");
         allViewEl.classList.add("hidden");
-        renderSingle();
+        singleViewEl.innerHTML = createQuestionCardHTML(filteredQuestions[currentIndex], currentIndex, true);
+        bindOptionButtons(singleViewEl);
+
+        const btnPrevQ = document.getElementById("btnPrevQ");
+        const btnNextQ = document.getElementById("btnNextQ");
+        const btnFinishQ = document.getElementById("btnFinishQ");
+
+        if (btnPrevQ) btnPrevQ.addEventListener("click", () => goToQuestion(currentIndex - 1));
+        if (btnNextQ) btnNextQ.addEventListener("click", () => goToQuestion(currentIndex + 1));
+        if (btnFinishQ) btnFinishQ.addEventListener("click", showResults);
       } else {
         singleViewEl.classList.add("hidden");
         allViewEl.classList.remove("hidden");
-        renderAll();
+        allViewEl.innerHTML = filteredQuestions.map((q, idx) => createQuestionCardHTML(q, idx, false)).join("");
+        bindOptionButtons(allViewEl);
       }
     }
 
-    function goToQuestion(idx) {
-      if (idx < 0 || idx >= filteredQuestions.length) return;
-      currentIndex = idx;
+    function applyChapterFilter() {
+      const val = chapterFilterEl.value;
+      filteredQuestions = val === "all"
+        ? [...QUESTIONS]
+        : QUESTIONS.filter(q => q.chapter === parseInt(val, 10));
+      currentIndex = 0;
+      showingResults = false;
       saveState(false);
-      renderSingle();
-      renderJumpGrid();
-      window.scrollTo({ top: Math.max(0, singleViewEl.offsetTop - 20), behavior: "smooth" });
+      render();
     }
 
     function showResults() {
       const total = filteredQuestions.length;
       let correct = 0;
       let wrong = 0;
+
       filteredQuestions.forEach(q => {
         if (userAnswers[q.id] !== undefined) {
           if (userAnswers[q.id] === q.answer) correct++;
@@ -1845,73 +1835,33 @@
       resCorrectPillEl.textContent = "صحيح: " + correct;
       resWrongPillEl.textContent = "خطأ: " + wrong;
 
-      let title = "نتيجة الاختبار";
-      let msg = "";
-      let circleColor = "#1e3a5f";
-      if (pct >= 90) {
-        title = "ممتاز جداً!";
-        msg = "أداء رائع ومستوى متميز في أصول الإدارة. بالتوفيق في الامتحان!";
-        circleColor = "#15803d";
-      } else if (pct >= 75) {
-        title = "جيد جداً!";
-        msg = "نتيجة طيبة جداً، راجع الأسئلة الخاطئة لتصل للدرجة النهائية.";
-        circleColor = "#0f766e";
-      } else if (pct >= 50) {
-        title = "جيد - يمكنك الأفضل";
-        msg = "بداية موفقة، حاول إعادة الأسئلة الخاطئة لترسيخ المعلومات.";
-        circleColor = "#b45309";
+      if (pct >= 85) {
+        resTitleEl.textContent = "ممتاز جداً!";
+        resMessageEl.textContent = "أداء رائع ومميز، أنت جاهز تماماً للامتحان بإذن الله.";
+        scoreCircleEl.style.borderColor = "var(--success)";
+      } else if (pct >= 65) {
+        resTitleEl.textContent = "جيد جداً!";
+        resMessageEl.textContent = "نتيجة طيبة، راجع الأسئلة الخاطئة لرفع مستواك إلى الامتياز.";
+        scoreCircleEl.style.borderColor = "var(--accent)";
       } else {
-        title = "تحتاج إلى مزيد من المراجعة";
-        msg = "لا تقلق، راجع الفصول وأعد المحاولة وستتحسن نتيجتك بسرعة.";
-        circleColor = "#b91c1c";
+        resTitleEl.textContent = "تحتاج لمراجعة إضافية";
+        resMessageEl.textContent = "لا تقلق، يمكنك إعادة حل الأسئلة الخاطئة الآن لتثبيت المعلومات.";
+        scoreCircleEl.style.borderColor = "var(--danger)";
       }
 
-      resTitleEl.textContent = title;
-      resMessageEl.textContent = msg;
-      scoreCircleEl.style.borderColor = circleColor;
-      resPercentEl.style.color = circleColor;
-
-      if (wrong > 0) btnRetryWrong.classList.remove("hidden");
-      else btnRetryWrong.classList.add("hidden");
-
+      btnRetryWrong.classList.toggle("hidden", wrong === 0);
       showingResults = true;
       render();
       resultsViewEl.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    function applyChapterFilter() {
-      const val = chapterFilterEl.value;
-      if (val === "all") {
-        filteredQuestions = [...QUESTIONS];
-      } else {
-        const ch = parseInt(val, 10);
-        filteredQuestions = QUESTIONS.filter(q => q.chapter === ch);
-      }
-      currentIndex = 0;
-      showingResults = false;
-      saveState(false);
-      render();
-    }
-
     function restartQuiz(resetAllChapters = false) {
       if (resetAllChapters) {
+        userAnswers = {};
         chapterFilterEl.value = "all";
         filteredQuestions = [...QUESTIONS];
-        userAnswers = {};
-        try {
-          localStorage.removeItem(STORAGE_KEY);
-        } catch (e) {}
       } else {
-        filteredQuestions.forEach(q => {
-          delete userAnswers[q.id];
-        });
-        if (Object.keys(userAnswers).length === 0) {
-          try {
-            localStorage.removeItem(STORAGE_KEY);
-          } catch (e) {}
-        } else {
-          saveState(false);
-        }
+        filteredQuestions.forEach(q => delete userAnswers[q.id]);
       }
       currentIndex = 0;
       showingResults = false;
