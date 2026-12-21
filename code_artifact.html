@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المراجعة النهائية - أصول الإدارة | كلية التجارة - جامعة دمياط</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2c5282;
+      --primary-soft: #eef4fa;
+      --accent: #0f766e;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --radius: 14px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Credits Bar (Sticky) */
+    .top-credits-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, #0f2035 0%, #162d4a 50%, #0f766e 100%);
+      color: #f8fafc;
+      text-align: center;
+      padding: 0.6rem 1rem;
+      font-size: clamp(0.88rem, 2.2vw, 1rem);
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.22);
+    }
+
+    .top-credits-bar .sep {
+      color: #5eead4;
+      margin: 0 0.6rem;
+      font-weight: 800;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #162d4a 0%, #1e3a5f 60%, #2b547e 100%);
+      color: #ffffff;
+      padding: 1.5rem 1rem;
+      box-shadow: 0 4px 16px rgba(22, 45, 74, 0.2);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: clamp(1.35rem, 3.5vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .header-subtitle {
+      font-size: 0.98rem;
+      color: #dbeafe;
+      font-weight: 500;
+    }
+
+    .credits-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 0.25rem;
+    }
+
+    .credit-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+      padding: 0.28rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 1.25rem auto;
+      padding: 0 1rem 2rem;
+      flex: 1;
+    }
+
+    /* Stats & Controls Card */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.6rem 0.5rem;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 0.15rem;
+    }
+
+    .stat-correct .stat-value { color: var(--success); }
+    .stat-wrong .stat-value { color: var(--danger); }
+    .stat-remaining .stat-value { color: var(--primary); }
+    .stat-total .stat-value { color: var(--text); }
+
+    /* Progress Bar */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .filter-group label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    select {
+      flex: 1;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background-color: #fff;
+      cursor: pointer;
+      outline: none;
+    }
+
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+    }
+
+    .mode-buttons {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-light);
+      border-color: var(--primary-light);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: #0d5e58;
+    }
+
+    .btn-outline-danger {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: #fff5f5;
+    }
+
+    .btn-outline-danger:hover:not(:disabled) {
+      background: var(--danger-bg);
+    }
+
+    .btn-sm {
+      padding: 0.42rem 0.78rem;
+      font-size: 0.82rem;
+    }
+
+    .btn.active-mode {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-num {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .badge-chapter {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+    }
+
+    .badge-inferred {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid #fcd34d;
+    }
+
+    .q-counter {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .q-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 1.1rem;
+      line-height: 1.75;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.85rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      line-height: 1.5;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary-light);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      min-width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback-box {
+      margin-top: 1rem;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .feedback-box.wrong {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    /* Navigation Row */
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .nav-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Jump Grid */
+    .jump-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+    }
+
+    .jump-header h3 {
+      font-size: 0.95rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .jump-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 0.4rem;
+    }
+
+    .jump-btn {
+      font-family: inherit;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .jump-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .jump-btn.current {
+      border: 2px solid var(--primary);
+      box-shadow: 0 0 0 2px rgba(30, 58, 95, 0.18);
+    }
+
+    .jump-btn.answered-correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .jump-btn.answered-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .jump-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .legend-dot.green { background: var(--success-bg); border-color: var(--success); }
+    .legend-dot.red { background: var(--danger-bg); border-color: var(--danger); }
+
+    /* Results Screen */
+    .results-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+      display: none;
+    }
+
+    .results-card.show {
+      display: block;
+    }
+
+    .score-circle {
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      margin: 0 auto 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 8px solid var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .score-circle .pct {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .score-circle .lbl {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .results-card h2 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .results-msg {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      font-size: 1rem;
+    }
+
+    .results-summary {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .res-pill {
+      padding: 0.55rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .res-pill.correct { background: var(--success-bg); color: var(--success); }
+    .res-pill.wrong { background: var(--danger-bg); color: var(--danger); }
+    .res-pill.total { background: var(--primary-soft); color: var(--primary); }
+
+    .results-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* Footer */
+    .footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+
+    .footer strong {
+      color: var(--primary);
+    }
+
+    /* Hidden utility */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Save Toast Indicator */
+    .save-toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 1200;
+    }
+
+    .save-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .save-toast .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      display: inline-block;
+    }
+
+    /* Custom Confirmation Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1500;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
+      text-align: center;
+    }
+
+    .modal-box h3 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+      font-weight: 800;
+    }
+
+    .modal-box p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      line-height: 1.65;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .q-card {
+        padding: 1.1rem;
+      }
+      .q-text {
+        font-size: 1.05rem;
+      }
+      .option-btn {
+        font-size: 0.95rem;
+        padding: 0.75rem 0.85rem;
+      }
+      .nav-hint {
+        display: none;
+      }
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .mode-buttons {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Credits Bar -->
+  <div class="top-credits-bar" role="banner">
+    <span>إعداد: أ- أحمد خليل</span>
+    <span class="sep">|</span>
+    <span>برمجة: بافلي وجيه</span>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <h1>المراجعة النهائية - أصول الإدارة</h1>
+      <div class="header-subtitle">الفرقة الأولى - كلية التجارة - جامعة دمياط (90 سؤالاً)</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Stats & Progress Panel -->
+    <section class="panel" aria-label="الإحصائيات والتقدم">
+      <div class="stats-grid">
+        <div class="stat-box stat-total">
+          <div class="stat-value" id="statTotal">90</div>
+          <div class="stat-label">إجمالي الأسئلة</div>
+        </div>
+        <div class="stat-box stat-correct">
+          <div class="stat-value" id="statCorrect">0</div>
+          <div class="stat-label">الإجابات الصحيحة</div>
+        </div>
+        <div class="stat-box stat-wrong">
+          <div class="stat-value" id="statWrong">0</div>
+          <div class="stat-label">الإجابات الخاطئة</div>
+        </div>
+        <div class="stat-box stat-remaining">
+          <div class="stat-value" id="statRemaining">90</div>
+          <div class="stat-label">المتبقي</div>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <span id="progressText">0%</span>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span id="answeredCountText">0 / 90</span>
+      </div>
+    </section>
+
+    <!-- Controls Toolbar -->
+    <section class="panel" aria-label="خيارات الاختبار">
+      <div class="toolbar">
+        <div class="filter-group">
+          <label for="chapterFilter">تصفية حسب الفصل:</label>
+          <select id="chapterFilter">
+            <option value="all">كل الفصول (90 سؤالاً)</option>
+            <option value="1">الفصل 1: ماهية الإدارة (6 أسئلة)</option>
+            <option value="2">الفصل 2: مراحل تطور الإدارة (10 أسئلة)</option>
+            <option value="3">الفصل 3: البيئة الإدارية (10 أسئلة)</option>
+            <option value="4">الفصل 4: التخطيط (13 سؤالاً)</option>
+            <option value="5">الفصل 5: التنظيم (15 سؤالاً)</option>
+            <option value="6">الفصل 6: التوجيه (11 سؤالاً)</option>
+            <option value="7">الفصل 7: الرقابة (10 أسئلة)</option>
+            <option value="8">الفصل 8: مدارس الفكر الإداري (15 سؤالاً)</option>
+          </select>
+        </div>
+        <div class="mode-buttons">
+          <button type="button" class="btn btn-sm active-mode" id="btnModeSingle">سؤال بسؤال</button>
+          <button type="button" class="btn btn-sm" id="btnModeAll">عرض الكل</button>
+          <button type="button" class="btn btn-sm btn-accent" id="btnShowResults">إنهاء وعرض النتيجة</button>
+          <button type="button" class="btn btn-sm btn-outline-danger" id="btnRestartTop">إعادة الاختبار</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single Question View -->
+    <section id="singleView"></section>
+
+    <!-- Scrollable All Questions View -->
+    <section id="allView" class="hidden"></section>
+
+    <!-- Results Summary Screen -->
+    <section id="resultsView" class="results-card" aria-live="polite">
+      <div class="score-circle" id="scoreCircle">
+        <span class="pct" id="resPercent">0%</span>
+        <span class="lbl">النسبة المئوية</span>
+      </div>
+      <h2 id="resTitle">انتهى الاختبار</h2>
+      <p class="results-msg" id="resMessage"></p>
+      <div class="results-summary">
+        <span class="res-pill total" id="resTotalPill">الإجمالي: 90</span>
+        <span class="res-pill correct" id="resCorrectPill">صحيح: 0</span>
+        <span class="res-pill wrong" id="resWrongPill">خطأ: 0</span>
+      </div>
+      <div class="results-actions">
+        <button type="button" class="btn btn-accent hidden" id="btnRetryWrong">إعادة الأسئلة الخاطئة فقط</button>
+        <button type="button" class="btn btn-primary" id="btnRestartResults">إعادة الاختبار بالكامل</button>
+        <button type="button" class="btn" id="btnBackToQuiz">العودة لمراجعة الأسئلة</button>
+      </div>
+    </section>
+
+    <!-- Question Jump Grid -->
+    <section class="panel" id="jumpPanel">
+      <div class="jump-header" id="jumpToggle">
+        <h3>خريطة الأسئلة (اضغط للانتقال السريع)</h3>
+        <span id="jumpToggleIcon" style="font-size: 0.85rem; color: var(--text-muted);">إخفاء / إظهار</span>
+      </div>
+      <div id="jumpGridContainer">
+        <div class="jump-grid" id="jumpGrid"></div>
+        <div class="jump-legend">
+          <span class="legend-item"><span class="legend-dot"></span> لم يُجب</span>
+          <span class="legend-item"><span class="legend-dot green"></span> إجابة صحيحة</span>
+          <span class="legend-item"><span class="legend-dot red"></span> إجابة خاطئة</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>المراجعة النهائية في <strong>أصول الإدارة</strong> - الفرقة الأولى - كلية التجارة - جامعة دمياط</p>
+  </footer>
+
+  <!-- Auto-Save Toast Indicator -->
+  <div id="saveToast" class="save-toast" role="status" aria-live="polite">
+    <span class="dot"></span>
+    <span>تم الحفظ تلقائياً على جهازك</span>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="resetModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-box">
+      <h3 id="resetModalTitle">تأكيد إعادة الاختبار</h3>
+      <p id="resetModalText">هل أنت متأكد من مسح الإجابات المحفوظة وإعادة البدء من جديد؟ لا يمكن التراجع عن هذه الخطوة.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline-danger" id="btnConfirmReset">نعم، امسح وأعد الاختبار</button>
+        <button type="button" class="btn" id="btnCancelReset">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHAPTER_NAMES = {
+      1: "الفصل الأول: ماهية الإدارة",
+      2: "الفصل الثاني: مراحل تطور الإدارة",
+      3: "الفصل الثالث: البيئة الإدارية",
+      4: "الفصل الرابع: التخطيط",
+      5: "الفصل الخامس: التنظيم",
+      6: "الفصل السادس: التوجيه",
+      7: "الفصل السابع: الرقابة",
+      8: "الفصل الثامن: مدارس الفكر الإداري"
+    };
+
+    const LETTERS = ["أ", "ب", "ج", "د"];
+
+    const QUESTIONS = [
+      // الفصل 1: ماهية الإدارة
+      {
+        id: 1, chapter: 1,
+        question: "يمكن توضيح المهارة ......... من خلال القدرة على توليد الأفكار الجديدة من خلال العمل الجماعي.",
+        options: ["الإنسانية", "الفنية", "التقنية", "الفكرية"],
+        answer: 3
+      },
+      {
+        id: 2, chapter: 1,
+        question: "في المستويات الإدارية ......... تزداد الحاجة إلى المهارة الفنية.",
+        options: ["الدنيا", "العليا", "الوسطى", "إجابة أخرى"],
+        answer: 0
+      },
+      {
+        id: 3, chapter: 1,
+        question: "من أسباب تزايد أهمية الإدارة كل ما يلي ما عدا:",
+        options: ["ظهور شركات الأموال", "الانفصال بين الملكية والإدارة", "زيادة حجم المشروعات", "انخفاض التدخل والرقابة من جانب الحكومة"],
+        answer: 3
+      },
+      {
+        id: 4, chapter: 1,
+        question: "من خصائص الإدارة باعتبارها علماً كل ما يلي ما عدا:",
+        options: ["وجود مجموعة من المبادئ", "الاعتماد على التجارب", "وجود قواعد علمية", "التباين في قدرات وصفات المديرين"],
+        answer: 3
+      },
+      {
+        id: 5, chapter: 1,
+        question: "تزداد الحاجة إلى المهارات الإنسانية في:",
+        options: ["الإدارة العليا فقط", "الإدارة الدنيا فقط", "الإدارة الوسطى فقط", "جميع المستويات الإدارية"],
+        answer: 3
+      },
+      {
+        id: 6, chapter: 1,
+        question: "من وظائف المدير كل ما يلي ما عدا:",
+        options: ["التخطيط", "التنظيم", "الرقابة", "التسويق"],
+        answer: 3
+      },
+
+      // الفصل 2: مراحل تطور الإدارة
+      {
+        id: 7, chapter: 2,
+        question: "من المجالات التي يمكن من خلالها تحقيق التغيير:",
+        options: ["الأهداف والاستراتيجيات", "أسلوب إنجاز العمل", "تقديم منتجات جديدة", "كل ما سبق"],
+        answer: 3
+      },
+      {
+        id: 8, chapter: 2,
+        question: "نظام لتشجيع مشاركة الأفراد في الإدارة وتقييم الأداء:",
+        options: ["المهارة", "التخطيط", "الإدارة بالأهداف", "إجابة أخرى"],
+        answer: 2
+      },
+      {
+        id: 9, chapter: 2,
+        question: "من المتطلبات الرئيسية لتطبيق إدارة الجودة الشاملة كل ما يلي ما عدا:",
+        options: ["الترويج وتسويق البرنامج", "علاقات العمل", "تشكيل فرق العمل", "التعليم والتدريب"],
+        answer: 0,
+        inferred: true
+      },
+      {
+        id: 10, chapter: 2,
+        question: "تركز إدارة الجودة الشاملة على جودة كل من التكنولوجيا المادية، والتكنولوجيا البشرية، والبيئة.",
+        options: ["الإجابة صحيحة", "الإجابة خاطئة"],
+        answer: 0
+      },
+      {
+        id: 11, chapter: 2,
+        question: "تعتمد ......... على رضا العميل الداخلي والخارجي، ويجب أن تكون الأخطاء صفراً.",
+        options: ["الإدارة بالأهداف", "إعادة الهندسة", "الإدارة بالمعرفة", "إدارة الجودة الشاملة"],
+        answer: 3
+      },
+      {
+        id: 12, chapter: 2,
+        question: "من المتطلبات الرئيسية لتحقيق التغيير التركيز على:",
+        options: ["نظم المعلومات", "التشجيع والتحفيز", "إعادة المفاهيم الأساسية للمنظمة", "الاستعانة بالاستشاريين"],
+        answer: 2,
+        inferred: true
+      },
+      {
+        id: 13, chapter: 2,
+        question: "من متطلبات تطبيق تمكين العاملين كل ما يلي ما عدا:",
+        options: ["الثقة الإدارية", "الاتصالات", "الترويج وتسويق البرنامج"],
+        answer: 2
+      },
+      {
+        id: 14, chapter: 2,
+        question: "من فوائد تمكين العاملين بالنسبة للفرد زيادة سرعة وكفاءة عملية اتخاذ القرارات.",
+        options: ["الإجابة صحيحة", "الإجابة خاطئة"],
+        answer: 0,
+        inferred: true
+      },
+      {
+        id: 15, chapter: 2,
+        question: "إعادة التفكير الأساسي وإعادة التصميم الجوهري للعمليات لتحقيق تحسينات في التكلفة والجودة والخدمة والسرعة تشير إلى:",
+        options: ["الإدارة بالأهداف", "الجودة الشاملة", "إعادة الهندسة", "تمكين العاملين"],
+        answer: 2
+      },
+      {
+        id: 16, chapter: 2,
+        question: "يعتبر ......... الميزة التنافسية الحقيقية لمنظمات المعرفة.",
+        options: ["رأس المال المادي", "رأس المال الفكري", "الموارد الطبيعية", "رأس المال النقدي"],
+        answer: 1
+      },
+
+      // الفصل 3: البيئة الإدارية
+      {
+        id: 17, chapter: 3,
+        question: "تتمثل العوامل ......... في كل العوامل التي لها تأثير غير مباشر على المنظمات.",
+        options: ["بيئة العمل", "البيئة الداخلية", "البيئة العامة", "إجابة أخرى"],
+        answer: 2
+      },
+      {
+        id: 18, chapter: 3,
+        question: "من المتطلبات التي يجب توافرها بالنسبة لاستعداد العمال:",
+        options: ["التدريب على المهام", "تعهد الإدارة العليا", "تطبيق النظم الحديثة", "إجابة أخرى"],
+        answer: 0
+      },
+      {
+        id: 19, chapter: 3,
+        question: "تؤكد الثقافة ......... على الاستقرار والثبات والالتزام بالقواعد والإجراءات والرسمية.",
+        options: ["المجموعة", "الهيراركية", "الرشيدة", "التطوير"],
+        answer: 1
+      },
+      {
+        id: 20, chapter: 3,
+        question: "يشير ......... إلى تغيير السلوك أو الممارسة في المنظمة ويتم من خلال الموارد البشرية الذين يشغلون الوظائف في المنظمة.",
+        options: ["المنظمة المتعلمة", "التعلم التنظيمي", "منهج التغيير", "إجابة أخرى"],
+        answer: 1
+      },
+      {
+        id: 21, chapter: 3,
+        question: "تشير ......... إلى المنظمات والأفراد التي توفر للمنظمات الموارد كمدخلات مثل المنتجات والمواد الخام.",
+        options: ["العملاء", "الموردين", "الوسطاء", "الممولون"],
+        answer: 1
+      },
+      {
+        id: 22, chapter: 3,
+        question: "يتمثل المنافسون في المنظمات الأخرى التي تنتج نفس السلع أو خدمات المنظمة.",
+        options: ["الإجابة صحيحة", "الإجابة خاطئة"],
+        answer: 0
+      },
+      {
+        id: 23, chapter: 3,
+        question: "من مصادر التعلم التنظيمي:",
+        options: ["المرونة", "الكفاءة الداخلية", "ابتكار تقنيات جديدة", "إجابة أخرى"],
+        answer: 2
+      },
+      {
+        id: 24, chapter: 3,
+        question: "من عناصر البيئة العامة كل ما يلي ما عدا:",
+        options: ["العوامل الاقتصادية", "العوامل التكنولوجية", "العوامل الدولية", "الموردون"],
+        answer: 3
+      },
+      {
+        id: 25, chapter: 3,
+        question: "تركز الثقافة ......... على النمو والخلق والإبداع والتكيف مع البيئة الخارجية.",
+        options: ["المجموعة", "التطوير", "الرشيدة", "الهيراركية"],
+        answer: 1
+      },
+      {
+        id: 26, chapter: 3,
+        question: "تركز الثقافة ......... على الإنتاجية والكفاءة والجودة والمنافسة الخارجية.",
+        options: ["المجموعة", "التطوير", "الرشيدة", "الهيراركية"],
+        answer: 2
+      },
+
+      // الفصل 4: التخطيط
+      {
+        id: 27, chapter: 4,
+        question: "تشمل الخطة التنفيذية على كل ما يلي ما عدا:",
+        options: ["الأفراد", "التكلفة", "الإجراءات", "تعديل الخطة"],
+        answer: 3
+      },
+      {
+        id: 28, chapter: 4,
+        question: "من خصائص الإجراءات المساهمة في تحقيق أهداف المنظمة، واتخاذ القرارات بدقة وسرعة.",
+        options: ["الإجابة صحيحة", "الإجابة خاطئة"],
+        answer: 0
+      },
+      {
+        id: 29, chapter: 4,
+        question: "من معوقات التخطيط كل ما يلي ما عدا:",
+        options: ["عدم توافر المرونة الكافية", "المشاركة في التخطيط", "نقص المعلومات", "التبرير للأخطاء"],
+        answer: 1
+      },
+      {
+        id: 30, chapter: 4,
+        question: "في مرحلة تقييم البدائل للخطة يجب تحديد المعايير والمقاييس للتوصل لمزايا وعيوب كل بديل.",
+        options: ["الإجابة صحيحة", "الإجابة خاطئة"],
+        answer: 0
+      },
+      {
+        id: 31, chapter: 4,
+        question: "هي مجموعة من التعليمات التي توضح للعاملين بالمنظمة ما يجب عمله وما يجب تجنبه:",
+        options: ["الإجراءات", "السياسات", "القواعد", "إجابة أخرى"],
+        answer: 2
+      },
+      {
+        id: 32, chapter: 4,
+        question: "من خصائص التخطيط الجيد:",
+        options: ["التصور لكثير من المتغيرات المعقدة", "استغلال الفرص وتجنب المعوقات", "كل ما سبق"],
+        answer: 2
+      },
+      {
+        id: 33, chapter: 4,
+        question: "التخطيط ......... يركز على تنفيذ الأنشطة المحددة في الخطط الاستراتيجية على مستوى الإدارة الوسطى.",
+        options: ["التنفيذي", "قصير المدى", "المركزي", "التكتيكي"],
+        answer: 3
+      },
+      {
+        id: 34, chapter: 4,
+        question: "من الشروط الواجب توافرها في صياغة الأهداف كل ما يلي ما عدا:",
+        options: ["الإنجاز في مواعيد محددة", "انسجام الأهداف", "أهداف طموحة", "قابلية للقياس"],
+        answer: 2
+      },
+      {
+        id: 35, chapter: 4,
+        question: "يجب على المديرين تعديل الخطط وفقاً للتغير الذي حدث.",
+        options: ["الإجابة صحيحة", "الإجابة خاطئة"],
+        answer: 0
+      },
+      {
+        id: 36, chapter: 4,
+        question: "الاستراتيجية ......... تركز على مركزية أو لا مركزية السلطة واتخاذ القرارات، والهيكل التنظيمي.",
+        options: ["النمو", "التنظيمية", "الأفراد", "المنتج"],
+        answer: 1
+      },
+      {
+        id: 37, chapter: 4,
+        question: "من مزايا السياسة في المنظمات كل ما يلي ما عدا:",
+        options: ["حسن استغلال وقت المديرين", "تحسين الاتصال", "تحقيق الأهداف", "إمكانية إحداث التغيير"],
+        answer: 3
+      },
+      {
+        id: 38, chapter: 4,
+        question: "تعتبر ......... ترجمة رقمية للخطط وتستخدم كأداة للتخطيط والرقابة.",
+        options: ["السياسات", "الإجراءات", "القواعد", "الميزانيات التقديرية"],
+        answer: 3
+      },
+      {
+        id: 39, chapter: 4,
+        question: "مجموعة المبادئ والقواعد العامة التي ترشد وتوجه سلوك وتصرف الأفراد وتضبط تفكيرهم وتسهم في اتخاذ القرارات تشير إلى:",
+        options: ["الإجراءات", "السياسات", "البرامج", "الميزانيات التقديرية"],
+        answer: 1
+      },
+
+      // الفصل 5: التنظيم
+      {
+        id: 40, chapter: 5,
+        question: "يتم تجميع الأعمال أو الوظائف المتشابهة في جهاز واحد وتكليف كل عضو في التنظيم بعمل مميز يختص به وحده تحقيقاً لمبدأ:",
+        options: ["وحدة الأمر", "التسلسل الهرمي", "نطاق الإشراف", "تجنب الازدواج"],
+        answer: 3
+      },
+      {
+        id: 41, chapter: 5,
+        question: "عندما يتم وضع الشخص المناسب في المكان المناسب فإننا نتبع مبدأ:",
+        options: ["وحدة الأمر", "استقرار التنظيم", "التنسيق", "التعيين"],
+        answer: 3
+      },
+      {
+        id: 42, chapter: 5,
+        question: "يحدد ......... علاقات العمل بين الإدارات العاملة.",
+        options: ["علاقات التعاون", "الهيكل الأفقي", "الهيكل الرأسي", "التعيين"],
+        answer: 1,
+        inferred: true
+      },
+      {
+        id: 43, chapter: 5,
+        question: "يركز على التخصص في النشاط أو الوظائف داخل المنظمة:",
+        options: ["مبدأ تجنب الازدواج", "التنظيم الرأسي", "التنظيم غير الرسمي", "التنظيم الوظيفي"],
+        answer: 3
+      },
+      {
+        id: 44, chapter: 5,
+        question: "يعني حق الرئيس وفقاً لمنصبه الرسمي أن يتخذ القرارات، وأن يصدر الأوامر ويوجه سلوك الآخرين:",
+        options: ["وحدة الأمر", "التعيين", "السلطة", "المسئولية"],
+        answer: 2
+      },
+      {
+        id: 45, chapter: 5,
+        question: "يستطيع المدير أن يتفرغ لعمله الإداري ملقياً عبء العمل الفني على مستشاره المختص إذا اعتمد على:",
+        options: ["التنظيم الرأسي الوظيفي", "مبدأ وحدة الأمر", "نظرية السلطة الرسمية", "نظرية سلطة القوة"],
+        answer: 0
+      },
+      {
+        id: 46, chapter: 5,
+        question: "هي الأشكال الهندسية التي يعدها المنظم لتوضيح كافة نواحي النشاط الذي تقوم به المنظمة:",
+        options: ["أدلة التنظيم", "الخرائط التنظيمية", "وثائق السياسات", "الهيكل التنظيمي"],
+        answer: 1
+      },
+      {
+        id: 47, chapter: 5,
+        question: "تتمثل المعلومات المدونة بالميزانية العامة للدولة مثالاً على:",
+        options: ["السياسات", "السجلات", "التقارير", "أدلة التنظيم"],
+        answer: 2
+      },
+      {
+        id: 48, chapter: 5,
+        question: "يفضل للشركة التي لديها فروع في دول العالم أن تعتمد على توزيع السلطات وإعطاء حرية اتخاذ القرارات وأن تتبع أسلوب:",
+        options: ["التنظيم غير الرسمي", "التنظيم الرسمي", "التنظيم الوظيفي", "اللامركزية"],
+        answer: 3
+      },
+      {
+        id: 49, chapter: 5,
+        question: "يعني تحديد الواجبات التي يعهد بها العامل لكي يؤديها ويحاسب عليها:",
+        options: ["المسئولية", "السلطة", "أدلة التنظيم", "التفويض"],
+        answer: 0
+      },
+      {
+        id: 50, chapter: 5,
+        question: "يفضل للشركات التي تنتج منتجات بسيطة لكي تستخدم مواردها بشكل أفضل أن تتبع التقسيم:",
+        options: ["المركب", "السلعي", "الوظيفي", "المرحلي"],
+        answer: 2
+      },
+      {
+        id: 51, chapter: 5,
+        question: "لإدارة عمليات تنقيب واستخراج وتكرير البترول، تتبع شركات البترول نمط التقسيم:",
+        options: ["المركب", "السلعي", "الوظيفي", "المرحلي"],
+        answer: 3
+      },
+      {
+        id: 52, chapter: 5,
+        question: "لإصدار قرارات متعلقة بالإنتاج في شركة الحديد والصلب تتبع الإدارة التسلسل التالي: رئيس مجلس الإدارة ثم المدير العام ثم مدير فرع قناة السويس ثم مدير قسم الإنتاج بفرع قناة السويس، مما سبق نجد أن الشركة تتبع نمط التقسيم:",
+        options: ["المركب", "السلعي", "الوظيفي", "المرحلي"],
+        answer: 0
+      },
+      {
+        id: 53, chapter: 5,
+        question: "يرى أنصار نظرية ......... أن السلطة الفعلية تقع على المرؤوس وليس على الرئيس.",
+        options: ["السلطة الرسمية", "قبول السلطة", "سلطة القوة", "إرادة الجماعة"],
+        answer: 1
+      },
+      {
+        id: 54, chapter: 5,
+        question: "يستطيع الرئيس تفويض سلطاته للمرؤوسين والتخلي عن مسئوليته أمام رئيسه.",
+        options: ["العبارة صحيحة", "العبارة خاطئة"],
+        answer: 1
+      },
+
+      // الفصل 6: التوجيه
+      {
+        id: 55, chapter: 6,
+        question: "ترتبط وظيفة التوجيه بكل ما يلي ما عدا:",
+        options: ["القيادة", "الاتصال", "التحفيز", "إعداد الميزانيات التقديرية"],
+        answer: 3
+      },
+      {
+        id: 56, chapter: 6,
+        question: "عندما يكون فريق العمل الخاص بالمدير على درجة عالية من التدريب والخبرة أكثر منه يفضل اتباع نمط القيادة:",
+        options: ["المتسلطة", "الحرة", "البيروقراطية", "الديمقراطية"],
+        answer: 1
+      },
+      {
+        id: 57, chapter: 6,
+        question: "تكون القيادة المتسلطة أكثر فعالية في حالة:",
+        options: ["تكوين كوادر إدارية جديدة", "الأزمات والطوارئ", "ارتفاع خبرة المرؤوسين عن القائد", "تشجيع المشاركة"],
+        answer: 1
+      },
+      {
+        id: 58, chapter: 6,
+        question: "قدم العاملان مقترحات لتطوير خط إنتاج الملابس في حين لم يبادر القائد بتقديم أي اقتراحات، لأنه يتبع نمط القيادة:",
+        options: ["البيروقراطية", "الديمقراطية", "الحرة", "المتسلطة"],
+        answer: 2
+      },
+      {
+        id: 59, chapter: 6,
+        question: "تقع الشكاوى والتظلمات والاقتراحات ضمن الاتصالات:",
+        options: ["غير الرسمية", "الأفقية", "الهابطة", "الصاعدة"],
+        answer: 3
+      },
+      {
+        id: 60, chapter: 6,
+        question: "لمعرفة محصلة أو نتيجة الاتصال والتي تكشف الأثر الذي تحدثه الفكرة أو المعلومة المنقولة نحتاج إلى:",
+        options: ["الاتصالات الرسمية", "الاتصالات غير الرسمية", "التغذية المرتدة", "الرسالة"],
+        answer: 2
+      },
+      {
+        id: 61, chapter: 6,
+        question: "يستطيع العاملون تبادل المعلومات والأفكار والمناقشات مع زملائهم وتنسيق جهودهم من خلال:",
+        options: ["الاتصال الأفقي", "الاتصال الداخلي", "التنظيم الوظيفي", "الاتصال الرأسي"],
+        answer: 0
+      },
+      {
+        id: 62, chapter: 6,
+        question: "استطاع موظف المبيعات تجاوز معدل المبيعات السنوي المطلوب منه، لذا يمكن منحه علاوة تشجيعية والتي تقع ضمن نطاق الحوافز:",
+        options: ["الإيجابية المادية الفردية", "الإيجابية الفردية المعنوية", "المعنوية الإيجابية الجماعية", "الجماعية الإيجابية المادية"],
+        answer: 0
+      },
+      {
+        id: 63, chapter: 6,
+        question: "......... تؤثر تأثيراً نفسياً، وتجعل العامل راضياً أو مكتئباً، سعيداً أو تعيساً، وتشمل خطابات الشكر واللوم أو الإنذار.",
+        options: ["الحوافز السلبية الفردية المعنوية", "الحوافز الإيجابية الفردية المعنوية", "الحوافز المعنوية", "الحوافز السلبية الجماعية المعنوية"],
+        answer: 2
+      },
+      {
+        id: 64, chapter: 6,
+        question: "قوة داخلية تنبع من نفس الإنسان وتخلق لديه الرغبة في العمل تسمى:",
+        options: ["الحافز", "الدافع", "الاتصال", "القيادة"],
+        answer: 1
+      },
+      {
+        id: 65, chapter: 6,
+        question: "من مقومات نظام التحفيز الجيد كل ما يلي ما عدا:",
+        options: ["عدالة الأجر", "استخدام أسلوب التوجيه وليس الأمر", "السرعة في تقديم الحوافز", "ثبات نظام الحوافز"],
+        answer: 3
+      },
+
+      // الفصل 7: الرقابة
+      {
+        id: 66, chapter: 7,
+        question: "عندما يطابق المدير التصرفات التي تصدر من العاملين مع اللوائح المنظمة للعمل فإنه يمارس:",
+        options: ["الرقابة التصحيحية", "التنظيم الرسمي", "رقابة المعايير", "رقابة النتائج"],
+        answer: 2,
+        inferred: true
+      },
+      {
+        id: 67, chapter: 7,
+        question: "عندما يهتم المدير بضمان عدم الانحرافات في إصدار القرارات أو تنفيذ الإجراءات فإنه يتبع:",
+        options: ["الرقابة الوقائية", "الرقابة المستندية", "رقابة النتائج", "الرقابة البعدية"],
+        answer: 0
+      },
+      {
+        id: 68, chapter: 7,
+        question: "يحدد المدير أسلوباً كمياً ونوعياً لتحديد مدى نجاح المرؤوسين في تحقيق الأهداف يسمى:",
+        options: ["المعايير", "التسلسل الهرمي", "نطاق الإشراف", "تجنب الازدواج"],
+        answer: 0
+      },
+      {
+        id: 69, chapter: 7,
+        question: "رقابة تكلفة الإنتاج والسلع غير تامة الصنع في المنتجات المختلفة تقع ضمن نطاق رقابة:",
+        options: ["المعلومات", "الإنتاج", "الأفراد", "التسويق"],
+        answer: 1
+      },
+      {
+        id: 70, chapter: 7,
+        question: "التأكد من أن التنبؤ قد تم إعداده بدقة وفي الوقت المناسب بحيث تكون القرارات التي اتخذها المديرون على قدر من الدقة، يشير إلى رقابة:",
+        options: ["التسويق", "الإنتاج", "المعلومات", "الأفراد"],
+        answer: 2
+      },
+      {
+        id: 71, chapter: 7,
+        question: "تعتبر الرقابة الخارجية عملاً متمماً للرقابة الداخلية وتمارس بواسطة أجهزة مستقلة متخصصة.",
+        options: ["العبارة صحيحة", "العبارة خاطئة"],
+        answer: 0
+      },
+      {
+        id: 72, chapter: 7,
+        question: "تتمثل الخطوة الأولى من خطوات العملية الرقابية في:",
+        options: ["قياس الأداء الفعلي", "إعداد معايير الأداء", "مقارنة الأداء بالمعايير", "تصحيح الانحرافات"],
+        answer: 1
+      },
+      {
+        id: 73, chapter: 7,
+        question: "يجب أن ينصب تفسير الانحرافات على جميع الانحرافات سواء كانت داخل الحدود المسموح بها أو خارجها.",
+        options: ["العبارة صحيحة", "العبارة خاطئة"],
+        answer: 1
+      },
+      {
+        id: 74, chapter: 7,
+        question: "تصحيح الانحراف سريعاً دون التفكير كثيراً في أسباب حدوثه يشير إلى الإجراءات التصحيحية:",
+        options: ["طويلة الأجل", "الفورية", "الوقائية", "المستندية"],
+        answer: 1
+      },
+      {
+        id: 75, chapter: 7,
+        question: "من مزايا الرقابة الإلكترونية كل ما يلي ما عدا:",
+        options: ["الرقابة المستمرة", "العلاقات القائمة على الثقة", "تقليل الجهد الإداري", "زيادة التفاعل الإنساني"],
+        answer: 3
+      },
+
+      // الفصل 8: مدارس الفكر الإداري
+      {
+        id: 76, chapter: 8,
+        question: "من الآثار الإيجابية للمنهج الكلاسيكي التركيز على:",
+        options: ["التنظيم غير الرسمي", "نشاط الإدارة الرئيسية", "المنظمة كنظام آلي", "إجابة أخرى"],
+        answer: 1,
+        inferred: true
+      },
+      {
+        id: 77, chapter: 8,
+        question: "من الآثار الإيجابية للمنهج ......... ظهور التنظيمات غير الرسمية، إثراء الوظيفة، والتناوب الوظيفي.",
+        options: ["الكمي", "الكلاسيكي", "السلوكي", "إجابة أخرى"],
+        answer: 2,
+        inferred: true
+      },
+      {
+        id: 78, chapter: 8,
+        question: "تركيز الرقابة في قمة الهيكل التنظيمي يجعل الأفراد مترددين في تحمل المسئولية والابتكار من سلبيات المدرسة:",
+        options: ["البيروقراطية", "الدافعية", "المعاصرة", "العملية الإدارية"],
+        answer: 0
+      },
+      {
+        id: 79, chapter: 8,
+        question: "وضع معايير محددة ودراسة الزمن والحركة لكل عملية إدارية من أهم إنجازات مدرسة:",
+        options: ["البيروقراطية", "العملية الإدارية", "الإدارة العلمية", "العلاقات الإنسانية"],
+        answer: 2
+      },
+      {
+        id: 80, chapter: 8,
+        question: "يرى المدير ضرورة استمرار العاملين لديه بالعمل وعدم تركهم لأعمالهم لذا فهو يتبع مبدأ:",
+        options: ["المساواة", "المبادرة", "الاستقرار", "النظام"],
+        answer: 2
+      },
+      {
+        id: 81, chapter: 8,
+        question: "تسببت الحوافز في زيادة معدل إنتاج العمال عند تطبيق مبادئ مدرسة:",
+        options: ["الإدارة العلمية", "الدافعية", "العلاقات الإنسانية", "التدرج الهرمي"],
+        answer: 0
+      },
+      {
+        id: 82, chapter: 8,
+        question: "......... يعني وجود نظام ثابت للقواعد والإجراءات.",
+        options: ["المرونة", "الرسمية", "الموضوعية", "المركزية"],
+        answer: 1
+      },
+      {
+        id: 83, chapter: 8,
+        question: "يعتبر ......... من أبرز رواد مدرسة العملية الإدارية.",
+        options: ["تايلور", "فايول", "ماكس ويبر", "ألتون مايو"],
+        answer: 1
+      },
+      {
+        id: 84, chapter: 8,
+        question: "ترجع جذور المدرسة ......... إلى الحرب العالمية الثانية.",
+        options: ["البيروقراطية", "الكمية", "الموقفية", "العلاقات الإنسانية"],
+        answer: 1
+      },
+      {
+        id: 85, chapter: 8,
+        question: "توصل ......... وزملاؤه إلى أن العوامل المادية ليست هي العوامل الوحيدة المؤثرة على إنتاجية العاملين.",
+        options: ["تايلور", "فايول", "ألتون مايو", "ماكس ويبر"],
+        answer: 2
+      },
+      {
+        id: 86, chapter: 8,
+        question: "يرى المدير أن العاملين كسالى ولا يحبون العمل ويتهربون من تحمل المسئولية، فإنه يتبنى نظرية:",
+        options: ["X", "Y", "النظم", "الموقفية"],
+        answer: 0
+      },
+      {
+        id: 87, chapter: 8,
+        question: "تقع حاجات الأمن في المستوى ......... من هرم ماسلو بداية من قاعدة الهرم.",
+        options: ["الأول", "الثاني", "الثالث", "الرابع"],
+        answer: 1
+      },
+      {
+        id: 88, chapter: 8,
+        question: "تنظر مدرسة ......... إلى المنظمة باعتبارها نظاماً مفتوحاً يتفاعل مع البيئة الخارجية.",
+        options: ["البيروقراطية", "الإدارة العلمية", "النظم", "العملية الإدارية"],
+        answer: 2
+      },
+      {
+        id: 89, chapter: 8,
+        question: "المدير الناجح هو الذي يستطيع اختيار المبادئ الإدارية التي تلائم ظروف موقفه، ويشير ذلك إلى المدرسة:",
+        options: ["البيروقراطية", "الإدارة العلمية", "الموقفية", "الدافعية"],
+        answer: 2
+      },
+      {
+        id: 90, chapter: 8,
+        question: "من خصائص ومبادئ الإدارة الإلكترونية كل ما يلي ما عدا:",
+        options: ["العمل بلا حدود", "المشاركة والديمقراطية", "إعادة بناء الأدوار والوظائف", "المحافظة على التقسيم التقليدي بين الإدارة والعاملين"],
+        answer: 3
+      }
+    ];
+
+    // Storage Configuration
+    const STORAGE_KEY = "mgmt_quiz_damietta_v1";
+
+    // App State
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+    let userAnswers = {}; // { questionId: selectedOptionIndex }
+    let viewMode = "single"; // "single" | "all"
+    let showingResults = false;
+    let pendingResetAll = false;
+    let toastTimer = null;
+
+    // DOM References
+    const statTotalEl = document.getElementById("statTotal");
+    const statCorrectEl = document.getElementById("statCorrect");
+    const statWrongEl = document.getElementById("statWrong");
+    const statRemainingEl = document.getElementById("statRemaining");
+    const progressTextEl = document.getElementById("progressText");
+    const progressFillEl = document.getElementById("progressFill");
+    const answeredCountTextEl = document.getElementById("answeredCountText");
+
+    const chapterFilterEl = document.getElementById("chapterFilter");
+    const btnModeSingle = document.getElementById("btnModeSingle");
+    const btnModeAll = document.getElementById("btnModeAll");
+    const btnShowResults = document.getElementById("btnShowResults");
+    const btnRestartTop = document.getElementById("btnRestartTop");
+
+    const singleViewEl = document.getElementById("singleView");
+    const allViewEl = document.getElementById("allView");
+    const resultsViewEl = document.getElementById("resultsView");
+    const jumpPanelEl = document.getElementById("jumpPanel");
+    const jumpGridEl = document.getElementById("jumpGrid");
+    const jumpToggleEl = document.getElementById("jumpToggle");
+    const jumpGridContainerEl = document.getElementById("jumpGridContainer");
+
+    const resPercentEl = document.getElementById("resPercent");
+    const resTitleEl = document.getElementById("resTitle");
+    const resMessageEl = document.getElementById("resMessage");
+    const resTotalPillEl = document.getElementById("resTotalPill");
+    const resCorrectPillEl = document.getElementById("resCorrectPill");
+    const resWrongPillEl = document.getElementById("resWrongPill");
+    const btnRetryWrong = document.getElementById("btnRetryWrong");
+    const btnRestartResults = document.getElementById("btnRestartResults");
+    const btnBackToQuiz = document.getElementById("btnBackToQuiz");
+    const scoreCircleEl = document.getElementById("scoreCircle");
+    const saveToastEl = document.getElementById("saveToast");
+    const resetModalEl = document.getElementById("resetModal");
+    const resetModalTextEl = document.getElementById("resetModalText");
+    const btnConfirmReset = document.getElementById("btnConfirmReset");
+    const btnCancelReset = document.getElementById("btnCancelReset");
+
+    function showSaveToast(message = "تم الحفظ تلقائياً على جهازك") {
+      if (!saveToastEl) return;
+      saveToastEl.querySelector("span:last-child").textContent = message;
+      saveToastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        saveToastEl.classList.remove("show");
+      }, 1600);
+    }
+
+    function saveState(showNotice = false) {
+      try {
+        const payload = {
+          userAnswers,
+          chapter: chapterFilterEl.value,
+          viewMode,
+          currentIndex
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        if (showNotice) showSaveToast();
+      } catch (e) {
+        // Ignore storage quota or private-mode errors safely
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data && typeof data === "object") {
+          if (data.userAnswers && typeof data.userAnswers === "object") {
+            userAnswers = data.userAnswers;
+          }
+          if (typeof data.chapter === "string") {
+            const validOption = Array.from(chapterFilterEl.options).some(opt => opt.value === data.chapter);
+            chapterFilterEl.value = validOption ? data.chapter : "all";
+            filteredQuestions = data.chapter === "all" || !validOption
+              ? [...QUESTIONS]
+              : QUESTIONS.filter(q => q.chapter === parseInt(data.chapter, 10));
+          }
+          if (data.viewMode === "single" || data.viewMode === "all") {
+            viewMode = data.viewMode;
+            btnModeSingle.classList.toggle("active-mode", viewMode === "single");
+            btnModeAll.classList.toggle("active-mode", viewMode === "all");
+          }
+          if (Number.isInteger(data.currentIndex) && data.currentIndex >= 0 && data.currentIndex < filteredQuestions.length) {
+            currentIndex = data.currentIndex;
+          } else {
+            currentIndex = 0;
+          }
+        }
+      } catch (e) {
+        // Fallback to clean state if JSON is malformed
+      }
+    }
+
+    function openResetModal(resetAllChapters = false) {
+      pendingResetAll = resetAllChapters;
+      resetModalTextEl.textContent = resetAllChapters
+        ? "هل أنت متأكد من مسح جميع الإجابات المحفوظة وإعادة الاختبار بالكامل؟ لا يمكن التراجع عن هذه الخطوة."
+        : "هل أنت متأكد من مسح إجابات الأسئلة المعروضة حالياً وإعادة البدء؟ لا يمكن التراجع عن هذه الخطوة.";
+      resetModalEl.classList.add("show");
+    }
+
+    function closeResetModal() {
+      resetModalEl.classList.remove("show");
+    }
+
+    function updateStats() {
+      const total = filteredQuestions.length;
+      let correct = 0;
+      let wrong = 0;
+
+      filteredQuestions.forEach(q => {
+        if (userAnswers[q.id] !== undefined) {
+          if (userAnswers[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      const answered = correct + wrong;
+      const remaining = total - answered;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+      statTotalEl.textContent = total;
+      statCorrectEl.textContent = correct;
+      statWrongEl.textContent = wrong;
+      statRemainingEl.textContent = remaining;
+      progressTextEl.textContent = pct + "%";
+      progressFillEl.style.width = pct + "%";
+      answeredCountTextEl.textContent = answered + " / " + total;
+    }
+
+    function createQuestionCardHTML(q, idxInFiltered, isSingle) {
+      const selected = userAnswers[q.id];
+      const isAnswered = selected !== undefined;
+      const isCorrect = isAnswered && selected === q.answer;
+
+      const inferredBadge = q.inferred
+        ? `<span class="badge badge-inferred">(إجابة مستنتجة - غير مذكورة بالنص)</span>`
+        : "";
+
+      const optionsHTML = q.options.map((opt, optIdx) => {
+        let cls = "option-btn";
+        if (isAnswered) {
+          if (optIdx === q.answer) cls += " correct";
+          else if (optIdx === selected && optIdx !== q.answer) cls += " wrong";
+        }
+        return `
+          <button type="button" class="${cls}" data-qid="${q.id}" data-opt="${optIdx}" ${isAnswered ? "disabled" : ""}>
+            <span class="option-letter">${LETTERS[optIdx] || optIdx + 1}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join("");
+
+      let feedbackClass = "feedback-box";
+      let feedbackText = "";
+      if (isAnswered) {
+        feedbackClass += isCorrect ? " show correct" : " show wrong";
+        feedbackText = isCorrect
+          ? "إجابة صحيحة! أحسنت."
+          : `إجابة خاطئة. الإجابة الصحيحة هي: ${LETTERS[q.answer]}- ${q.options[q.answer]}`;
+      }
+
+      const navHTML = isSingle ? `
+        <div class="nav-row">
+          <button type="button" class="btn" id="btnPrev" ${idxInFiltered === 0 ? "disabled" : ""}>السؤال السابق →</button>
+          <span class="nav-hint">يمكنك استخدام أسهم لوحة المفاتيح للتنقل</span>
+          ${idxInFiltered === filteredQuestions.length - 1
+            ? `<button type="button" class="btn btn-accent" id="btnFinishLast">عرض النتيجة النهائية</button>`
+            : `<button type="button" class="btn btn-primary" id="btnNext">← السؤال التالي</button>`
+          }
+        </div>
+      ` : "";
+
+      return `
+        <article class="q-card" id="qcard-${q.id}">
+          <div class="q-meta">
+            <div class="q-badges">
+              <span class="badge badge-num">س ${q.id}</span>
+              <span class="badge badge-chapter">${CHAPTER_NAMES[q.chapter]}</span>
+              ${inferredBadge}
+            </div>
+            <span class="q-counter">${idxInFiltered + 1} من ${filteredQuestions.length}</span>
+          </div>
+          <div class="q-text">${q.question}</div>
+          <div class="options-list">
+            ${optionsHTML}
+          </div>
+          <div class="${feedbackClass}">${feedbackText}</div>
+          ${navHTML}
+        </article>
+      `;
+    }
+
+    function renderJumpGrid() {
+      jumpGridEl.innerHTML = filteredQuestions.map((q, idx) => {
+        let cls = "jump-btn";
+        if (viewMode === "single" && idx === currentIndex) cls += " current";
+        if (userAnswers[q.id] !== undefined) {
+          cls += userAnswers[q.id] === q.answer ? " answered-correct" : " answered-wrong";
+        }
+        return `<button type="button" class="${cls}" data-jump="${idx}" title="سؤال ${q.id}">${q.id}</button>`;
+      }).join("");
+
+      jumpGridEl.querySelectorAll(".jump-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetIdx = parseInt(btn.dataset.jump, 10);
+          showingResults = false;
+          if (viewMode === "single") {
+            currentIndex = targetIdx;
+            saveState(false);
+            render();
+            singleViewEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            const qId = filteredQuestions[targetIdx].id;
+            const el = document.getElementById("qcard-" + qId);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+      });
+    }
+
+    function attachOptionHandlers(container) {
+      container.querySelectorAll(".option-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = parseInt(btn.dataset.qid, 10);
+          const optIdx = parseInt(btn.dataset.opt, 10);
+          if (userAnswers[qid] !== undefined) return;
+          userAnswers[qid] = optIdx;
+          saveState(true);
+          updateStats();
+          renderJumpGrid();
+
+          if (viewMode === "single") {
+            renderSingle();
+          } else {
+            const qIdx = filteredQuestions.findIndex(item => item.id === qid);
+            const card = document.getElementById("qcard-" + qid);
+            if (card && qIdx !== -1) {
+              card.outerHTML = createQuestionCardHTML(filteredQuestions[qIdx], qIdx, false);
+              const newCard = document.getElementById("qcard-" + qid);
+              if (newCard) attachOptionHandlers(newCard);
+            }
+          }
+        });
+      });
+    }
+
+    function renderSingle() {
+      if (filteredQuestions.length === 0) {
+        singleViewEl.innerHTML = `<div class="q-card" style="text-align:center;">لا توجد أسئلة مطابقة لهذا الاختيار.</div>`;
+        return;
+      }
+      if (currentIndex >= filteredQuestions.length) currentIndex = 0;
+      const q = filteredQuestions[currentIndex];
+      singleViewEl.innerHTML = createQuestionCardHTML(q, currentIndex, true);
+      attachOptionHandlers(singleViewEl);
+
+      const btnPrev = document.getElementById("btnPrev");
+      const btnNext = document.getElementById("btnNext");
+      const btnFinishLast = document.getElementById("btnFinishLast");
+
+      if (btnPrev) btnPrev.addEventListener("click", () => goToQuestion(currentIndex - 1));
+      if (btnNext) btnNext.addEventListener("click", () => goToQuestion(currentIndex + 1));
+      if (btnFinishLast) btnFinishLast.addEventListener("click", showResults);
+    }
+
+    function renderAll() {
+      if (filteredQuestions.length === 0) {
+        allViewEl.innerHTML = `<div class="q-card" style="text-align:center;">لا توجد أسئلة مطابقة لهذا الاختيار.</div>`;
+        return;
+      }
+      allViewEl.innerHTML = filteredQuestions
+        .map((q, idx) => createQuestionCardHTML(q, idx, false))
+        .join("");
+      attachOptionHandlers(allViewEl);
+    }
+
+    function render() {
+      updateStats();
+      renderJumpGrid();
+
+      if (showingResults) {
+        singleViewEl.classList.add("hidden");
+        allViewEl.classList.add("hidden");
+        resultsViewEl.classList.add("show");
+        jumpPanelEl.classList.remove("hidden");
+        return;
+      }
+
+      resultsViewEl.classList.remove("show");
+      jumpPanelEl.classList.remove("hidden");
+
+      if (viewMode === "single") {
+        singleViewEl.classList.remove("hidden");
+        allViewEl.classList.add("hidden");
+        renderSingle();
+      } else {
+        singleViewEl.classList.add("hidden");
+        allViewEl.classList.remove("hidden");
+        renderAll();
+      }
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= filteredQuestions.length) return;
+      currentIndex = idx;
+      saveState(false);
+      renderSingle();
+      renderJumpGrid();
+      window.scrollTo({ top: Math.max(0, singleViewEl.offsetTop - 20), behavior: "smooth" });
+    }
+
+    function showResults() {
+      const total = filteredQuestions.length;
+      let correct = 0;
+      let wrong = 0;
+      filteredQuestions.forEach(q => {
+        if (userAnswers[q.id] !== undefined) {
+          if (userAnswers[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      resPercentEl.textContent = pct + "%";
+      resTotalPillEl.textContent = "الإجمالي: " + total;
+      resCorrectPillEl.textContent = "صحيح: " + correct;
+      resWrongPillEl.textContent = "خطأ: " + wrong;
+
+      let title = "نتيجة الاختبار";
+      let msg = "";
+      let circleColor = "#1e3a5f";
+      if (pct >= 90) {
+        title = "ممتاز جداً!";
+        msg = "أداء رائع ومستوى متميز في أصول الإدارة. بالتوفيق في الامتحان!";
+        circleColor = "#15803d";
+      } else if (pct >= 75) {
+        title = "جيد جداً!";
+        msg = "نتيجة طيبة جداً، راجع الأسئلة الخاطئة لتصل للدرجة النهائية.";
+        circleColor = "#0f766e";
+      } else if (pct >= 50) {
+        title = "جيد - يمكنك الأفضل";
+        msg = "بداية موفقة، حاول إعادة الأسئلة الخاطئة لترسيخ المعلومات.";
+        circleColor = "#b45309";
+      } else {
+        title = "تحتاج إلى مزيد من المراجعة";
+        msg = "لا تقلق، راجع الفصول وأعد المحاولة وستتحسن نتيجتك بسرعة.";
+        circleColor = "#b91c1c";
+      }
+
+      resTitleEl.textContent = title;
+      resMessageEl.textContent = msg;
+      scoreCircleEl.style.borderColor = circleColor;
+      resPercentEl.style.color = circleColor;
+
+      if (wrong > 0) btnRetryWrong.classList.remove("hidden");
+      else btnRetryWrong.classList.add("hidden");
+
+      showingResults = true;
+      render();
+      resultsViewEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function applyChapterFilter() {
+      const val = chapterFilterEl.value;
+      if (val === "all") {
+        filteredQuestions = [...QUESTIONS];
+      } else {
+        const ch = parseInt(val, 10);
+        filteredQuestions = QUESTIONS.filter(q => q.chapter === ch);
+      }
+      currentIndex = 0;
+      showingResults = false;
+      saveState(false);
+      render();
+    }
+
+    function restartQuiz(resetAllChapters = false) {
+      if (resetAllChapters) {
+        chapterFilterEl.value = "all";
+        filteredQuestions = [...QUESTIONS];
+        userAnswers = {};
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+      } else {
+        filteredQuestions.forEach(q => {
+          delete userAnswers[q.id];
+        });
+        if (Object.keys(userAnswers).length === 0) {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (e) {}
+        } else {
+          saveState(false);
+        }
+      }
+      currentIndex = 0;
+      showingResults = false;
+      saveState(false);
+      render();
+      showSaveToast("تم مسح الإجابات وإعادة الاختبار");
+    }
+
+    function retryWrongOnly() {
+      const wrongQs = filteredQuestions.filter(q => userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.answer);
+      if (wrongQs.length === 0) return;
+      wrongQs.forEach(q => delete userAnswers[q.id]);
+      filteredQuestions = wrongQs;
+      currentIndex = 0;
+      showingResults = false;
+      saveState(true);
+      render();
+    }
+
+    // Event Listeners
+    chapterFilterEl.addEventListener("change", applyChapterFilter);
+
+    btnModeSingle.addEventListener("click", () => {
+      viewMode = "single";
+      showingResults = false;
+      btnModeSingle.classList.add("active-mode");
+      btnModeAll.classList.remove("active-mode");
+      saveState(false);
+      render();
+    });
+
+    btnModeAll.addEventListener("click", () => {
+      viewMode = "all";
+      showingResults = false;
+      btnModeAll.classList.add("active-mode");
+      btnModeSingle.classList.remove("active-mode");
+      saveState(false);
+      render();
+    });
+
+    btnShowResults.addEventListener("click", showResults);
+    btnRestartTop.addEventListener("click", () => openResetModal(false));
+    btnRestartResults.addEventListener("click", () => openResetModal(true));
+    btnConfirmReset.addEventListener("click", () => {
+      closeResetModal();
+      restartQuiz(pendingResetAll);
+    });
+    btnCancelReset.addEventListener("click", closeResetModal);
+    resetModalEl.addEventListener("click", (e) => {
+      if (e.target === resetModalEl) closeResetModal();
+    });
+    btnRetryWrong.addEventListener("click", retryWrongOnly);
+    btnBackToQuiz.addEventListener("click", () => {
+      showingResults = false;
+      render();
+    });
+
+    jumpToggleEl.addEventListener("click", () => {
+      jumpGridContainerEl.classList.toggle("hidden");
+    });
+
+    // Keyboard navigation (RTL: ArrowLeft = Next, ArrowRight = Prev)
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && resetModalEl.classList.contains("show")) {
+        closeResetModal();
+        return;
+      }
+      if (viewMode !== "single" || showingResults || resetModalEl.classList.contains("show")) return;
+      if (["SELECT", "INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      if (e.key === "ArrowLeft") {
+        if (currentIndex < filteredQuestions.length - 1) goToQuestion(currentIndex + 1);
+      } else if (e.key === "ArrowRight") {
+        if (currentIndex > 0) goToQuestion(currentIndex - 1);
+      }
+    });
+
+    // Load saved progress then render
+    loadState();
+    render();
+  </script>
+</body>
+</html>
